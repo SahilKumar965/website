@@ -625,7 +625,7 @@ a[href^="http"]:not([href*="gemara"]):not([href*="openssf"]):not(.social-media-l
 
     label[for="nav-trigger"] {
       display: block;
-      float: right;
+      margin-left: auto;
       width: 36px;
       height: 36px;
       z-index: 2;
@@ -709,6 +709,7 @@ a[href^="http"]:not([href*="gemara"]):not([href*="openssf"]):not(.social-media-l
   padding: var(--spacing-xl) 0;
   flex: 1;
   min-width: 0; /* Allows flex item to shrink below content size */
+  overflow-wrap: break-word;
   background-color: var(--color-bg-primary);
   transition: background-color 0.3s ease;
 }
@@ -772,7 +773,7 @@ a[href^="http"]:not([href*="gemara"]):not([href*="openssf"]):not(.social-media-l
   box-shadow: var(--shadow-sm);
 }
 
-.sr-only {
+@mixin visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -782,6 +783,10 @@ a[href^="http"]:not([href*="gemara"]):not([href*="openssf"]):not(.social-media-l
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.sr-only {
+  @include visually-hidden;
 }
 
 .sidebar-search {
@@ -1417,6 +1422,43 @@ pre[class*="highlight"]::before {
 /* ============================================
    Tables - OSPS Baseline Style
    ============================================ */
+
+.table-scroll {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+.cell-label {
+  display: none;
+}
+
+@container (max-width: 600px) {
+  table.stackable, table:not(:has(thead)) {
+    thead {
+      @include visually-hidden;
+    }
+
+    tbody, tr, td {
+      display: block;
+    }
+
+    td {
+      overflow-wrap: anywhere;
+      text-align: left !important;
+      border: none;
+    }
+
+    tr + tr {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .cell-label {
+      display: block;
+      color: var(--openssf-purple-dark);
+      font-weight: 600;
+    }
+  }
+}
 
 table {
   border-collapse: separate;

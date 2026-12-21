@@ -46,12 +46,27 @@
       {%- include sidebar.html -%}
       <main class="page-content" aria-label="Content">
         <div class="wrapper">
-          {{ content }}
+          {{ content | replace: '<table', '<div class="table-scroll"><table' | replace: '</table>', '</table></div>' }}
         </div>
       </main>
     </div>
     {%- include footer.html -%}
 
+    <script>
+      for (const table of document.querySelectorAll('.table-scroll table')) {
+        const headers = table.tHead?.rows[0]?.cells;
+        if (!headers || table.tHead.rows.length !== 1 ||
+            Array.from(table.rows).some(row => row.cells.length !== headers.length)) continue;
+        for (const cell of table.querySelectorAll('tbody td')) {
+          const label = document.createElement('span');
+          label.className = 'cell-label';
+          label.setAttribute('aria-hidden', 'true');
+          label.textContent = headers[cell.cellIndex].textContent;
+          cell.prepend(label);
+        }
+        table.classList.add('stackable');
+      }
+    </script>
     <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
   </body>
